@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Event Dashboard</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f9;
+        margin: 0;
+        padding: 20px;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: auto;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+        text-align: center;
+        color: #333;
+    }
+
+    .stats {
+        text-align: center;
+        margin-bottom: 20px;
+        font-size: 18px;
+        font-weight: bold;
+        color: #007bff;
+    }
+
+    form {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    input, select, textarea {
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        width: 100%;
+    }
+
+    textarea {
+        grid-column: span 2;
+        resize: none;
+        height: 70px;
+    }
+
+    .full-width {
+        grid-column: span 2;
+    }
+
+    button {
+        padding: 10px;
+        border: none;
+        background: #007bff;
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #0056b3;
+    }
+
+    .event-card {
+        background: #f8f9fa;
+        padding: 15px;
+        margin-bottom: 15px;
+        border-radius: 8px;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+    }
+
+    .event-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .event-title {
+        font-size: 18px;
+        font-weight: bold;
+    }
+
+    .category {
+        font-size: 12px;
+        padding: 3px 8px;
+        border-radius: 15px;
+        background: #007bff;
+        color: white;
+    }
+
+    .event-date {
+        font-size: 14px;
+        color: #555;
+        margin-top: 5px;
+    }
+
+    .event-description {
+        margin-top: 8px;
+        font-size: 14px;
+    }
+
+    .delete-btn {
+        background: red;
+        padding: 5px 10px;
+        font-size: 12px;
+        margin-top: 10px;
+    }
+
+    .delete-btn:hover {
+        background: darkred;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Smart Event Dashboard</h1>
+
+    <div class="stats">
+        Total Events: <span id="eventCount">0</span>
+    </div>
+
+    <form id="eventForm">
+        <input type="text" id="title" placeholder="Event Title" required>
+        <input type="date" id="date" required>
+
+        <select id="category" required>
+            <option value="">Select Category</option>
+            <option>Work</option>
+            <option>Personal</option>
+            <option>Study</option>
+            <option>Meeting</option>
+        </select>
+
+        <div></div>
+
+        <textarea id="description" placeholder="Event Description" required></textarea>
+
+        <button type="submit" class="full-width">Add Event</button>
+    </form>
+
+    <div id="eventList"></div>
+</div>
+
+<script>
+    const form = document.getElementById("eventForm");
+    const eventList = document.getElementById("eventList");
+    const eventCount = document.getElementById("eventCount");
+
+    let events = [];
+
+    function updateCount() {
+        eventCount.textContent = events.length;
+    }
+
+    form.addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        const title = document.getElementById("title").value;
+        const date = document.getElementById("date").value;
+        const category = document.getElementById("category").value;
+        const description = document.getElementById("description").value;
+
+        const event = { title, date, category, description };
+        events.push(event);
+
+        const card = document.createElement("div");
+        card.className = "event-card";
+
+        card.innerHTML = `
+            <div class="event-header">
+                <div class="event-title">${title}</div>
+                <div class="category">${category}</div>
+            </div>
+            <div class="event-date">Date: ${date}</div>
+            <div class="event-description">${description}</div>
+            <button class="delete-btn">Delete</button>
+        `;
+
+        card.querySelector(".delete-btn").addEventListener("click", function() {
+            eventList.removeChild(card);
+            events = events.filter(e => e !== event);
+            updateCount();
+        });
+
+        eventList.appendChild(card);
+        form.reset();
+        updateCount();
+    });
+</script>
+
+</body>
+</html>
